@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "mycotopia",
+	"version": "${version}",
+	"name": "Mycotopia",
+	"description": "This mod adds new possibilities to make different things from with mushrooms",
+	"authors": [
+		"TrRuki"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "GPL-3.0",
+	"icon": "assets/mycotopia/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"me.trruki.mycotopia.Mycotopia"
+		],
+		"fabric-datagen": [
+			"me.trruki.mycotopia.MycotopiaDataGenerator"
+		],
+		"client": [
+			"me.trruki.mycotopia.MycotopiaClient"
+		]
+	},
+	"mixins": [
+		"mycotopia.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": ">=26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
