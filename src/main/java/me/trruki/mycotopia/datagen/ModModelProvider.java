@@ -16,7 +16,7 @@ public class ModModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
-        blockModelGenerators.createHorizontallyRotatedBlock(ModBlocks.SPORE_EXTRACTOR, TexturedModel.ORIENTABLE);
+        blockModelGenerators.createFurnace(ModBlocks.SPORE_EXTRACTOR, TexturedModel.ORIENTABLE);
     }
 
     @Override

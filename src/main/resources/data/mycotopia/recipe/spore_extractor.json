@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IGI",
+    "PMP",
+    "IPI"
+  ],
+  "key": {
+    "G": "glass",
+    "P": "stripped_pale_oak_log",
+    "I": "iron_block",
+    "M": "mycelium"
+  },
+  "result": {
+    "id": "mycotopia:spore_extractor"
+  }
+}
