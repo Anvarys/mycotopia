@@ -1,6 +1,6 @@
 package me.trruki.mycotopia.block.entity;
 
-import me.trruki.mycotopia.Mycotopia;
+import me.trruki.mycotopia.block.SporeExtractorBlock;
 import me.trruki.mycotopia.components.ModComponents;
 import me.trruki.mycotopia.components.SporeData;
 import me.trruki.mycotopia.item.ModItems;
@@ -9,7 +9,6 @@ import me.trruki.mycotopia.tags.ModTags;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -25,7 +24,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -117,6 +115,7 @@ public class SporeExtractorBlockEntity extends BlockEntity implements ExtendedMe
     public void serverTick(ServerLevel level, BlockPos pos, BlockState state) {
         if (hasRecipe()) {
             increaseProgress();
+            level.setBlockAndUpdate(pos, state.setValue(SporeExtractorBlock.LIT, true));
             setChanged(level, pos, state);
 
             if (hasCraftingFinished()) {
@@ -125,12 +124,13 @@ public class SporeExtractorBlockEntity extends BlockEntity implements ExtendedMe
             }
         } else {
             resetProgress();
+            level.setBlockAndUpdate(pos, state.setValue(SporeExtractorBlock.LIT, false));
         }
     }
 
     private boolean hasRecipe() {
         boolean hasSubstrate = inventory.get(INPUT_SUBSTRATE_SLOT).is(ModTags.Items.SUBSTRATES);
-        boolean hasEmptySporesContainer = inventory.get(INPUT_EMPTY_SPORE_CONTAINER_SLOT).is(ModItems.EMPTY_SPORES_CONTAINER);
+        boolean hasEmptySporesContainer = inventory.get(INPUT_EMPTY_SPORE_CONTAINER_SLOT).is(ModItems.EMPTY_SPORE_CONTAINER);
         boolean hasFungi = inventory.get(INPUT_FUNGI_SLOT).is(ModTags.Items.MUSHROOMS);
         boolean canInsert = isOutputSlotReceivable(getRecipeResult());
 
@@ -149,7 +149,7 @@ public class SporeExtractorBlockEntity extends BlockEntity implements ExtendedMe
 
     private ItemStack getRecipeResult() {
         ItemStack inputFungi = inventory.get(INPUT_FUNGI_SLOT);
-        ItemStack result = new ItemStack(ModItems.FILLED_SPORES_CONTAINER);
+        ItemStack result = new ItemStack(ModItems.FILLED_SPORE_CONTAINER);
         result.set(ModComponents.SPORE_DATA, new SporeData(inputFungi.getItem(), 0));
         return result;
     }

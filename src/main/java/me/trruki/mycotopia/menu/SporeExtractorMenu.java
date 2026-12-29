@@ -1,6 +1,9 @@
 package me.trruki.mycotopia.menu;
 
 import me.trruki.mycotopia.block.entity.SporeExtractorBlockEntity;
+import me.trruki.mycotopia.item.ModItems;
+import me.trruki.mycotopia.menu.slot.FilteredSlot;
+import me.trruki.mycotopia.tags.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
@@ -31,11 +34,14 @@ public class SporeExtractorMenu extends AbstractContainerMenu {
         addPlayerInventory(inv);
         addPlayerHotbar(inv);
 
-        this.addSlot(new Slot(inventory,0, 54, 34, Slot.Section.INPUT));
-        this.addSlot(new Slot(inventory,1, 54, 14, Slot.Section.INPUT));
-        this.addSlot(new Slot(inventory,2, 54, 54, Slot.Section.INPUT));
+        this.addSlot(new FilteredSlot(inventory,0, 47, 34, Slot.Section.INPUT,
+                itemStack -> itemStack.is(ModTags.Items.MUSHROOMS)));
+        this.addSlot(new FilteredSlot(inventory,1, 111, 61, Slot.Section.INPUT,
+                itemStack -> itemStack.is(ModItems.EMPTY_SPORE_CONTAINER)));
+        this.addSlot(new FilteredSlot(inventory,2, 24, 34, Slot.Section.INPUT,
+                itemStack -> itemStack.is(ModTags.Items.SUBSTRATES)));
 
-        this.addSlot(new Slot(inventory,3, 104, 34, Slot.Section.RESULT) {
+        this.addSlot(new Slot(inventory,3, 111, 34, Slot.Section.RESULT) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
                 return false;
@@ -52,7 +58,7 @@ public class SporeExtractorMenu extends AbstractContainerMenu {
     public int getScaledArrowProgress() {
         int progress = this.data.get(0);
         int maxProgress = this.data.get(1);
-        int arrowPixelSize = 24;
+        int arrowPixelSize = 32;
 
         return maxProgress != 0 && progress != 0 ? progress * arrowPixelSize / maxProgress : 0;
     }
@@ -90,11 +96,12 @@ public class SporeExtractorMenu extends AbstractContainerMenu {
 
         // Check if the slot clicked is one of the vanilla container slots
         if (pIndex < VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT) {
+            boolean moved = false;
             // This is a vanilla container slot so merge the stack into the tile inventory
-            if (!moveItemStackTo(sourceStack, TE_INVENTORY_FIRST_SLOT_INDEX, TE_INVENTORY_FIRST_SLOT_INDEX
-                    + TE_INVENTORY_SLOT_COUNT, false)) {
-                return ItemStack.EMPTY;  // EMPTY_ITEM
+            for (int i = TE_INVENTORY_FIRST_SLOT_INDEX; i < TE_INVENTORY_FIRST_SLOT_INDEX + 3 && !moved; i++) {
+                moved = moveItemStackTo(sourceStack, i, i + 1, false);
             }
+            if (!moved) return ItemStack.EMPTY;
         } else if (pIndex < TE_INVENTORY_FIRST_SLOT_INDEX + TE_INVENTORY_SLOT_COUNT) {
             // This is a TE slot so merge the stack into the players inventory
             if (!moveItemStackTo(sourceStack, VANILLA_FIRST_SLOT_INDEX, VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT, false)) {

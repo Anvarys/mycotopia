@@ -1,9 +1,9 @@
 {
   "block.mycotopia.spore_extractor": "Spore extractor",
   "item.spores.tooltip.source": "Source",
-  "item.spores.tooltip.id": "Spores id",
+  "item.spores.tooltip.id": "Spore id",
   "item.spores.tooltip.id.unidentified": "Unidentified",
   "item.mycotopia.basic_substrate": "Basic Substrate",
-  "item.mycotopia.empty_spores_container": "Empty Spores Container",
-  "item.mycotopia.filled_spores_container": "Filled Spores Container"
+  "item.mycotopia.empty_spore_container": "Empty Spore Container",
+  "item.mycotopia.filled_spore_container": "Filled Spore Container"
 }
